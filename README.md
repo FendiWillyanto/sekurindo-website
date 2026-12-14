@@ -1,0 +1,42 @@
+# SEKURINDO — Website Company Profile
+
+Website company profile Sekurindo dalam bentuk website statis HTML, CSS, dan JavaScript. Paket ini tidak menyertakan CMS, panel admin, login, HR, maupun fitur recruitment.
+
+## Deploy ke Vercel
+Website tidak memerlukan proses build.
+
+1. Ekstrak ZIP.
+2. Upload folder project ke GitHub.
+3. Import repository tersebut di Vercel.
+4. Atur:
+   - Framework Preset: **Other**
+   - Root Directory: **./** (folder yang berisi `index.html` dan `vercel.json`)
+   - Build Command: **kosongkan**
+   - Output Directory: **.**
+5. Klik **Deploy**.
+
+## Halaman publik
+- `index.html` — Beranda
+- `pages/bidang-keamanan.html` — Bidang Keamanan
+- `pages/bidang-kebersihan.html` — Bidang Kebersihan
+- `pages/sumber-daya-manusia.html` — Sumber Daya Manusia
+- `pages/sertifikasi.html` — Sertifikasi
+- `pages/blog.html` — Blog
+- `pages/kontak.html` — Kontak
+- `404.html` — Halaman tidak ditemukan
+
+## Fitur yang tidak disertakan
+Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dashboard HR, recruitment, lowongan, dan portal pelamar tidak disertakan. URL lama untuk fitur tersebut tidak tersedia pada paket ini.
+
+## Catatan teknis
+- Website menggunakan file statis dan dapat di-host di Vercel tanpa backend.
+- Form kontak menggunakan tautan `mailto:` untuk membuka aplikasi email pengunjung, bukan mengirim data ke server.
+- Artikel blog awal ditampilkan dari data bawaan JavaScript. Pengelolaan artikel secara online memerlukan CMS atau backend terpisah.
+- Tidak ada akun admin, akun HR, atau autentikasi pengguna pada paket ini.
+
+## Struktur folder
+- `assets/css/` — Stylesheet website
+- `assets/js/` — JavaScript website
+- `assets/images/` — Logo, foto, galeri, aset layanan, dan logo klien
+- `assets/documents/` — Company profile dan sertifikat ISO
+- `pages/` — Halaman publik

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title">
+<title id="title">Sekurindo</title>
+<defs>
+  <clipPath id="shieldClip">
+    <path d="M112 18 L202 50 L202 142 C202 205 164 249 112 278 C60 249 22 205 22 142 L22 50 Z"/>
+  </clipPath>
+  <linearGradient id="shieldStroke" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4d2c8"/>
+    <stop offset=".48" stop-color="#a94e49"/>
+    <stop offset="1" stop-color="#f0c7bd"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#shieldClip)">
+  <rect x="22" y="18" width="90" height="130" fill="#ffffff"/>
+  <rect x="112" y="18" width="90" height="130" fill="#29468f"/>
+  <rect x="22" y="148" width="90" height="130" fill="#050505"/>
+  <rect x="112" y="148" width="90" height="130" fill="#ffdf32"/>
+</g>
+<path d="M112 18 L202 50 L202 142 C202 205 164 249 112 278 C60 249 22 205 22 142 L22 50 Z"
+ fill="none" stroke="url(#shieldStroke)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M112 23 V273 M27 148 H197" stroke="#111827" stroke-opacity=".24" stroke-width="3"/>
+<text x="250" y="190" fill="#ffffff" font-family="Arial, Helvetica, sans-serif"
+ font-size="142" font-style="italic" font-weight="800" letter-spacing="-5">Sekurindo</text>
+</svg>
