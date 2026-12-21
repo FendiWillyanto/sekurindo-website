@@ -70,3 +70,14 @@ Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dash
 - Mengganti strip logo raster beresolusi rendah dengan tiga kartu teks responsif dan ikon perisai SVG dekoratif (bukan logo resmi ISO).
 - Setiap kartu membuka modal sertifikat asli, dengan opsi unduh PDF. Tombol Lihat Selengkapnya tetap menuju halaman Sertifikasi.
 - Foto, konten, form/API Resend, animasi, serta seluruh perbaikan QA v1.3.1 tetap.
+
+## v1.3.3 — Sertifikasi & Akreditasi
+- Beranda: empat kartu dengan aset gambar yang diberikan pemilik proyek; urutan ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, UKAS.
+- Desktop ≥1200 px: empat kolom; tablet dan mobile: dua kolom.
+- Halaman Sertifikasi & Akreditasi juga memuat empat kartu. Ketiga sertifikat ISO menggunakan PDF dan preview HD lama; UKAS membuka gambar tanpa tombol unduh PDF.
+- Konfigurasi Vercel, API kontak, bundle animasi, foto, dan halaman lain dipertahankan. Situs statis tidak membutuhkan build baru.
+- Logo UKAS/LRQA dan logo sertifikasi yang diberikan perlu dipastikan status, ruang lingkup, dan izin penggunaannya oleh perusahaan sebelum publikasi. UKAS adalah akreditasi untuk lembaga sertifikasi, bukan sertifikat ISO tambahan.
+
+## v1.3.4 — Normalisasi logo ISO 14001
+- Bingkai putih seragam dan logo ISO 14001 diperbesar dengan clipping melingkar CSS agar sebanding dengan ISO 45001. File gambar asli dipertahankan utuh.
+- Cache-busting stylesheet beranda diperbarui. Dialog sertifikat/PDF, UKAS dan pengaturan deployment tetap.

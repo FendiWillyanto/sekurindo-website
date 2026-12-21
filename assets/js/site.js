@@ -2,7 +2,7 @@
 (function(){
   const KEYS={content:'sekurindo.content.v1',posts:'sekurindo.posts.v1',analytics:'sekurindo.analytics.v1',audit:'sekurindo.audit.v1',settings:'sekurindo.settings.v1'};
   const defaults={
-    home:{heroTitle:'<span>PROFESIONAL</span> DAN<br><span>BERINTEGRITAS</span> SIAP<br>MENJADI MITRA TERBAIK<br>UNTUK PERUSAHAAN ANDA',heroButton:'Hubungi Kami Sekarang',isoTitle:'STANDAR ISO',isoText:'Kami mengutamakan kepuasan pelanggan dengan memberikan pelayanan terbaik. Tenaga Satuan Pengamanan kami dibekali pelatihan yang lengkap dan terkini, serta selalu mengikuti standar tinggi ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018. Demi kepuasan pelanggan, kami juga memberikan fleksibilitas untuk mengganti sumber daya manusia yang kurang sesuai.'},
+    home:{heroTitle:'<span>PROFESIONAL</span> DAN<br><span>BERINTEGRITAS</span> SIAP<br>MENJADI MITRA TERBAIK<br>UNTUK PERUSAHAAN ANDA',heroButton:'Hubungi Kami Sekarang',isoTitle:'SERTIFIKASI & AKREDITASI',isoText:'Kami mengutamakan kepuasan pelanggan dengan memberikan pelayanan terbaik. Tenaga Satuan Pengamanan kami dibekali pelatihan yang lengkap dan terkini, serta selalu mengikuti standar tinggi ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018. Demi kepuasan pelanggan, kami juga memberikan fleksibilitas untuk mengganti sumber daya manusia yang kurang sesuai.'},
     security:{heroTitle:'BIDANG KEAMANAN',heroText:'MEMBERIKAN <strong>TENAGA KERJA PROFESIONAL</strong> DI BIDANG KEAMANAN YANG MEMILIKI INTEGRITAS, KERJA KERAS, KETANGGUHAN, KEPERCAYAAN DIRI, DAN KEDISIPLINAN.'},
     cleaning:{heroTitle:'BIDANG KEBERSIHAN',heroText:'TENAGA LAYANAN KEBERSIHAN YANG <strong>KOMPETEN DAN TERLATIH, SIAP DITEMPATKAN DI MANA SAJA.</strong> BERPENGALAMAN, BERKEAHLIAN, BERKEPRIBADIAN BAIK DAN LOYAL KEPADA PROFESINYA.'},
     sdm:{heroTitle:'SUMBER DAYA MANUSIA',heroText:'KAMI MENYEDIAKAN <strong>TENAGA KERJA</strong> YANG TERLATIH, DISIPLIN, BERTANGGUNG JAWAB, DAN BERINTEGRITAS, DENGAN MENGGUNAKAN <strong>METODE PELATIHAN TERBAIK DAN TEPAT.</strong>'},
@@ -188,9 +188,14 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
         const title = link.dataset.certificateTitle || link.closest('.certification-card')?.querySelector('h2')?.textContent || 'Sertifikat';
         const image = dialog.querySelector('#certificate-dialog-image');
         dialog.querySelector('#certificate-dialog-title').textContent = title;
-        image.src = '/assets/images/certificates/' + slug + '-hd.png';
-        image.alt = 'Sertifikat ' + title;
-        dialog.querySelector('#certificate-dialog-pdf').href = link.href;
+        const imageOnly = link.hasAttribute('data-certificate-image-only');
+        const pdf = dialog.querySelector('#certificate-dialog-pdf');
+        dialog.classList.toggle('certificate-image-only', imageOnly);
+        image.src = imageOnly ? link.href : '/assets/images/certificates/' + slug + '-hd.png';
+        image.alt = imageOnly ? title : 'Sertifikat ' + title;
+        if (imageOnly) pdf.removeAttribute('href');
+        else pdf.href = link.href;
+        pdf.parentElement.hidden = imageOnly;
         dialog.showModal();
         document.body.classList.add('certificate-modal-open');
       }));

@@ -143,3 +143,12 @@
     font-size: 21px;
   }
 }
+
+/* v1.3.3 — UKAS is an accreditation mark, not a fourth ISO certificate. */
+@media (min-width: 1200px) {
+  .certifications-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.certification-preview.accreditation-preview img { width: auto; max-width: 100%; height: 84%; }
+@media (min-width: 641px) and (max-width: 1199px) {
+  .certifications-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

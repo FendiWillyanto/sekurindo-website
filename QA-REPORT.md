@@ -43,3 +43,15 @@ Batas pengujian: bukan uji perangkat fisik, koneksi produksi Vercel, pengiriman 
 - Semua tiga kartu diuji pada empat viewport: modal tampil dengan judul cocok, pratinjau HD dimuat, PDF asli HTTP 200, Escape menutup dialog serta fokus kembali ke kartu. Tidak ada error JavaScript yang terdeteksi.
 - Modal halaman Sertifikasi diuji kembali pada desktop dan berfungsi. Inspeksi visual screenshot desktop dan mobile 390px lulus.
 - Pengujian terfokus memakai reduced motion; tidak menguji ulang semua halaman, deployment produksi, status legal sertifikasi, ataupun pengiriman email nyata.
+
+## v1.3.3 — Sertifikasi & Akreditasi
+- Sintaks site.js, api/contact.mjs dan animations.bundle.js lolos node --check.
+- 346 referensi href/src lokal HTML diperiksa: tidak ada file hilang. Empat aset WebP diverifikasi dapat dibaca.
+- Uji logika dialog dengan DOM mock Node: 6 siklus (ISO dan UKAS bergantian), termasuk URL gambar, download PDF untuk ISO, penyembunyian dan penghapusan URL download untuk UKAS, close/backdrop, dan fokus kembali ke pembuka: lulus.
+- Urutan empat kartu, judul, dan atribut image-only pada beranda serta halaman sertifikasi diverifikasi dari HTML.
+- Pengujian browser headless tidak dapat dijalankan karena executable Chromium tidak tersedia di lingkungan ini. Tampilan responsif dan perilaku keyboard native belum terverifikasi di browser aktual; disarankan cek sebelum promosi ke production.
+- Tidak ada perubahan aktual pada Vercel/GitHub/DNS, tidak mengirim email, serta tidak memverifikasi secara independen keabsahan klaim akreditasi atau izin merek.
+
+## v1.3.4 — Normalisasi logo ISO 14001
+- Perubahan terfokus pada HTML beranda dan CSS logo: bingkai tetap persegi putih, diameter emblem ISO 14001 diperbesar menjadi hampir 100% area dalam, latar persegi abu-abu disembunyikan dengan clip bundar. Tidak mengubah file logo asli.
+- Uji statis referensi lokal, sintaks JavaScript, dan integritas arsip dilakukan. Browser headless tidak tersedia; tampilan aktual perlu dicek di Chrome sebelum deployment produksi.

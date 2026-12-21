@@ -113,3 +113,77 @@ body.certificate-modal-open { overflow: hidden; }
   .iso-home-content .iso-standard-card { transition: none; }
   .iso-home-content .iso-standard-card:hover { transform: none; }
 }
+
+/* v1.3.3 — Certification & accreditation: four balanced cards and image-only UKAS lightbox. */
+.iso-home-content { padding: clamp(24px, 3vw, 64px); }
+.iso-home-content-inner { width: min(100%, 940px); }
+.iso-standards-grid {
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, .65vw, 14px);
+}
+.iso-home-content .iso-standard-card { padding: 15px 6px 18px; }
+.iso-standard-logo {
+  display: block;
+  width: min(100%, 125px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px;
+  margin: 0 auto 12px;
+}
+.iso-standard-type { font-size: 10px; letter-spacing: .09em; }
+.iso-standard-number { font-size: clamp(12px, 1.05vw, 19px); }
+.iso-standard-description { font-size: clamp(11px, .8vw, 13px); }
+@media (max-width: 1199px) {
+  .iso-standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iso-standard-number { font-size: 16px; }
+  .iso-standard-description { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .iso-home-content { padding: 34px 24px 42px; }
+}
+@media (max-width: 350px) {
+  .iso-home-content { padding: 30px 18px 40px; }
+  .iso-standards-grid { gap: 8px; }
+  .iso-standard-number { font-size: 14px; }
+}
+.certificate-dialog-actions[hidden] { display: none !important; }
+.certificate-dialog.certificate-image-only {
+  width: min(540px, calc(100% - 32px));
+  background: #fff;
+}
+.certificate-image-only .certificate-dialog-head { justify-content: flex-end; padding: 8px 12px; }
+.certificate-image-only .certificate-dialog-head h2 {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.certificate-image-only .certificate-dialog-body { padding: 10px 18px 22px; background: #fff; }
+.certificate-image-only .certificate-dialog-body img { width: auto; max-width: 100%; max-height: 68dvh; object-fit: contain; }
+
+/* v1.3.4 — normalize ISO 14001 logo against ISO 45001.
+   The supplied 1352×760 original has a ~566 px circular emblem centered on
+   a rectangular grey field. Clip only the outer field; preserve original bytes. */
+.iso-standard-logo { box-sizing: border-box; flex-shrink: 0; }
+.iso-standard-logo-frame { overflow: hidden; }
+.iso-standard-logo-disc {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.iso-standard-logo-disc img {
+  position: absolute;
+  display: block;
+  width: 238%;
+  max-width: none;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+}
