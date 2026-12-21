@@ -40,3 +40,19 @@ Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dash
 - `assets/images/` — Logo, foto, galeri, aset layanan, dan logo klien
 - `assets/documents/` — Company profile dan sertifikat ISO
 - `pages/` — Halaman publik
+
+## Update branding dan motion
+- Tab browser beranda: PT. SEKURINDO, dengan favicon perisai dari aset logo asli. Halaman lain menggunakan judul halaman dan nama perusahaan.
+- GSAP + ScrollTrigger untuk hero dan animasi reveal saat scroll, Motion untuk interaksi tombol, Lenis untuk smooth wheel scroll desktop.
+- Aset foto, isi konten, logo header/footer, dan struktur halaman awal dipertahankan.
+- Touch scroll mobile tetap native. Reduced motion dihormati. Tidak ada CDN animasi.
+- File bundle sudah siap di assets/js/animations.bundle.js; Vercel tetap menggunakan konfigurasi statis semula.
+- Untuk mengubah kode animasi saja: cd motion-source, npm ci, npm run build.
+- Preview tanpa instalasi dependensi: jalankan `python -m http.server 8000` pada root project dan buka http://localhost:8000.
+- Form kontak lama tetap mailto dan tidak memiliki backend pengiriman email.
+
+## v1.3 — Glass refinement (foto tetap jelas)
+- Frosted glass pada sticky navbar, submenu, form kontak, serta tampilan translucent pada kartu layanan, nilai perusahaan, blog, sertifikasi, dan informasi kantor.
+- Palet navy, kuning, putih, foto, logo, konten, URL, serta konfigurasi Vercel tetap dipertahankan.
+- Efek blur hanya pada navbar, tanpa panel glass di hero, company banner atau CTA foto. Hero dan banner kembali ke layout asli dengan overlay kontras bawaan. Fallback background dan preferensi reduced motion tetap tersedia.
+- Paket ini sudah berisi seluruh source dan bundle; cukup replace isi folder repository yang benar seperti panduan deploy.
