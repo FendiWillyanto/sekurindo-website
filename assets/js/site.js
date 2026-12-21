@@ -178,8 +178,65 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
         }
       });
     });
-    const form=document.getElementById('contact-form');
-    if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(d.get('subject')||'Permintaan informasi Sekurindo');const body=encodeURIComponent('Nama: '+d.get('name')+'\nEmail: '+d.get('email')+'\nTelepon: '+d.get('phone')+'\n\nPesan:\n'+d.get('message'));location.href='mailto:marketing@sekurindo.co.id?subject='+subject+'&body='+body;});
+    const dialog = document.getElementById('certificate-dialog');
+    if (dialog && typeof dialog.showModal === 'function') {
+      let opener;
+      document.querySelectorAll('[data-certificate]').forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        opener = link;
+        const slug = link.dataset.certificate;
+        const title = link.dataset.certificateTitle || link.closest('.certification-card')?.querySelector('h2')?.textContent || 'Sertifikat';
+        const image = dialog.querySelector('#certificate-dialog-image');
+        dialog.querySelector('#certificate-dialog-title').textContent = title;
+        image.src = '/assets/images/certificates/' + slug + '-hd.png';
+        image.alt = 'Sertifikat ' + title;
+        dialog.querySelector('#certificate-dialog-pdf').href = link.href;
+        dialog.showModal();
+        document.body.classList.add('certificate-modal-open');
+      }));
+      dialog.querySelector('.certificate-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) {
+          const r = dialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        }
+      });
+      dialog.addEventListener('close', () => {
+        document.body.classList.remove('certificate-modal-open');
+        opener?.focus({preventScroll: true});
+      });
+    }
+    const form = document.getElementById('contact-form');
+    if (form) form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.getElementById('contact-status');
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Mengirim…';
+      status.hidden = false;
+      status.dataset.state = 'pending';
+      status.textContent = 'Mohon tunggu, pesan sedang diproses.';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          signal: AbortSignal.timeout(25000)
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.ok !== true) throw new Error(result?.error || 'Pesan belum dapat dikirim. Silakan coba lagi atau hubungi marketing@sekurindo.co.id.');
+        status.dataset.state = 'success';
+        status.textContent = 'Pesan berhasil dikirim ke layanan email Sekurindo. Terima kasih.';
+        form.reset();
+      } catch (error) {
+        status.dataset.state = 'error';
+        status.textContent = error.message === 'Failed to fetch' || error.name === 'TimeoutError' ? 'Koneksi bermasalah. Silakan coba lagi atau hubungi marketing@sekurindo.co.id.' : error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Kirim Pesan';
+      }
+    });
   });
 
 })();

@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/images/branding/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/animations.css?v=1">
 <link rel="stylesheet" href="/assets/css/glass.css?v=3">
+<link rel="stylesheet" href="/assets/css/qa-refinements.css?v=131">
 </head>
 <body class="certifications-page" data-base="../">
 <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -48,7 +49,7 @@
     </nav>
 
     <a class="header-cta" href="kontak.html">
-      <span class="mail-icon" aria-hidden="true">✉</span> Kirim Pesan
+      <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Kirim Pesan
     </a>
   </div>
 </header>
@@ -62,38 +63,43 @@
       </div>
       <div class="certifications-grid">
         <article class="certification-card">
-          <a class="certification-preview" href="../assets/documents/certificates/iso-14001-2015.pdf" target="_blank" rel="noopener" aria-label="Buka sertifikat ISO 14001:2015">
-            <img src="../assets/images/certificates/iso-14001-2015.webp" alt="Pratinjau sertifikat ISO 14001:2015" loading="lazy">
+          <a class="certification-preview" href="../assets/documents/certificates/iso-14001-2015.pdf" data-certificate="iso-14001-2015" aria-haspopup="dialog" aria-label="Buka sertifikat ISO 14001:2015">
+            <img src="../assets/images/certificates/iso-14001-2015-hd.png" alt="Pratinjau sertifikat ISO 14001:2015" loading="lazy">
           </a>
           <div class="certification-card-content">
             <h2>ISO 14001:2015</h2>
             <p>VRC International</p>
-            <a class="certification-open-button" href="../assets/documents/certificates/iso-14001-2015.pdf" target="_blank" rel="noopener"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
+            <a class="certification-open-button" href="../assets/documents/certificates/iso-14001-2015.pdf" data-certificate="iso-14001-2015" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
           </div>
         </article>
         <article class="certification-card">
-          <a class="certification-preview" href="../assets/documents/certificates/iso-45001-2018.pdf" target="_blank" rel="noopener" aria-label="Buka sertifikat ISO 45001:2018">
-            <img src="../assets/images/certificates/iso-45001-2018.webp" alt="Pratinjau sertifikat ISO 45001:2018" loading="lazy">
+          <a class="certification-preview" href="../assets/documents/certificates/iso-45001-2018.pdf" data-certificate="iso-45001-2018" aria-haspopup="dialog" aria-label="Buka sertifikat ISO 45001:2018">
+            <img src="../assets/images/certificates/iso-45001-2018-hd.png" alt="Pratinjau sertifikat ISO 45001:2018" loading="lazy">
           </a>
           <div class="certification-card-content">
             <h2>ISO 45001:2018</h2>
             <p>VRC International</p>
-            <a class="certification-open-button" href="../assets/documents/certificates/iso-45001-2018.pdf" target="_blank" rel="noopener"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
+            <a class="certification-open-button" href="../assets/documents/certificates/iso-45001-2018.pdf" data-certificate="iso-45001-2018" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
           </div>
         </article>
         <article class="certification-card">
-          <a class="certification-preview" href="../assets/documents/certificates/iso-9001-2015.pdf" target="_blank" rel="noopener" aria-label="Buka sertifikat ISO 9001:2015">
-            <img src="../assets/images/certificates/iso-9001-2015.webp" alt="Pratinjau sertifikat ISO 9001:2015" loading="lazy">
+          <a class="certification-preview" href="../assets/documents/certificates/iso-9001-2015.pdf" data-certificate="iso-9001-2015" aria-haspopup="dialog" aria-label="Buka sertifikat ISO 9001:2015">
+            <img src="../assets/images/certificates/iso-9001-2015-hd.png" alt="Pratinjau sertifikat ISO 9001:2015" loading="lazy">
           </a>
           <div class="certification-card-content">
             <h2>ISO 9001:2015</h2>
             <p>Lloyd’s Register Quality Assurance Indonesia</p>
-            <a class="certification-open-button" href="../assets/documents/certificates/iso-9001-2015.pdf" target="_blank" rel="noopener"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
+            <a class="certification-open-button" href="../assets/documents/certificates/iso-9001-2015.pdf" data-certificate="iso-9001-2015" aria-haspopup="dialog"><span aria-hidden="true">◉</span> Lihat Selengkapnya</a>
           </div>
         </article>
       </div>
     </div>
   </section>
+  <dialog id="certificate-dialog" class="certificate-dialog" aria-labelledby="certificate-dialog-title" data-lenis-prevent>
+    <div class="certificate-dialog-head"><h2 id="certificate-dialog-title">Sertifikat</h2><button type="button" class="certificate-close" aria-label="Tutup sertifikat" autofocus>×</button></div>
+    <div class="certificate-dialog-body" data-lenis-prevent><img id="certificate-dialog-image" alt=""></div>
+    <div class="certificate-dialog-actions"><a id="certificate-dialog-pdf" class="certification-open-button" download>Unduh PDF asli</a></div>
+  </dialog>
 </main>
 <footer class="site-footer">
   <div class="footer-main">
@@ -137,7 +143,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/site.js?v=131"></script>
 <script defer src="/assets/js/animations.bundle.js?v=1"></script>
 </body>
 </html>

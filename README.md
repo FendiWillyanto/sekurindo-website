@@ -49,10 +49,24 @@ Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dash
 - File bundle sudah siap di assets/js/animations.bundle.js; Vercel tetap menggunakan konfigurasi statis semula.
 - Untuk mengubah kode animasi saja: cd motion-source, npm ci, npm run build.
 - Preview tanpa instalasi dependensi: jalankan `python -m http.server 8000` pada root project dan buka http://localhost:8000.
-- Form kontak lama tetap mailto dan tidak memiliki backend pengiriman email.
+- Form kontak v1.3.1 memakai Vercel API + Resend; konfigurasi diperlukan (lihat VERCEL-CONTACT-SETUP.md).
 
 ## v1.3 — Glass refinement (foto tetap jelas)
 - Frosted glass pada sticky navbar, submenu, form kontak, serta tampilan translucent pada kartu layanan, nilai perusahaan, blog, sertifikasi, dan informasi kantor.
 - Palet navy, kuning, putih, foto, logo, konten, URL, serta konfigurasi Vercel tetap dipertahankan.
 - Efek blur hanya pada navbar, tanpa panel glass di hero, company banner atau CTA foto. Hero dan banner kembali ke layout asli dengan overlay kontras bawaan. Fallback background dan preferensi reduced motion tetap tersedia.
 - Paket ini sudah berisi seluruh source dan bundle; cukup replace isi folder repository yang benar seperti panduan deploy.
+
+
+## v1.3.1 — QA feedback
+- Listing kekuatan kami: paragraf utuh dan teks miring tidak terpisah.
+- Foto satpam detail keamanan disembunyikan untuk viewport <=767px saja.
+- Ikon email SVG lebih besar; sertifikat dirender dari PDF asli pada skala 3x untuk modal dan kartu. Logo ISO beranda asli tetap (560×152 px) dengan ukuran display terkendali; sumber logo resolusi lebih tinggi belum tersedia.
+- Kartu blog sejajar, featured image dan copy proporsional.
+- Sertifikat dibuka dalam dialog native, PDF asli dapat diunduh.
+- Form kontak memakai /api/contact dan Resend; lihat panduan pengaturan. Tidak ada API key di repository.
+
+## v1.3.2 — Standar ISO Home
+- Mengganti strip logo raster beresolusi rendah dengan tiga kartu teks responsif dan ikon perisai SVG dekoratif (bukan logo resmi ISO).
+- Setiap kartu membuka modal sertifikat asli, dengan opsi unduh PDF. Tombol Lihat Selengkapnya tetap menuju halaman Sertifikasi.
+- Foto, konten, form/API Resend, animasi, serta seluruh perbaikan QA v1.3.1 tetap.

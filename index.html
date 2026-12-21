@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/images/branding/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/animations.css?v=1">
 <link rel="stylesheet" href="/assets/css/glass.css?v=3">
+<link rel="stylesheet" href="/assets/css/qa-refinements.css?v=132">
 </head>
 <body data-base="">
 <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -48,7 +49,7 @@
     </nav>
 
     <a class="header-cta" href="pages/kontak.html">
-      <span class="mail-icon" aria-hidden="true">✉</span> Kirim Pesan
+      <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Kirim Pesan
     </a>
   </div>
 </header>
@@ -83,10 +84,26 @@
       <div class="iso-home-content-inner">
         <h2 id="iso-home-title">STANDAR ISO</h2>
         <p>Kami mengutamakan kepuasan pelanggan dengan memberikan pelayanan terbaik. Tenaga Satuan Pengamanan kami dibekali pelatihan yang lengkap dan terkini, serta selalu mengikuti standar tinggi ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018. Demi kepuasan pelanggan, kami juga memberikan fleksibilitas untuk mengganti sumber daya manusia yang kurang sesuai.</p>
-        <img class="iso-home-certifications"
-             src="assets/images/iso/iso-certifications.png"
-             alt="Sertifikasi ISO 9001, ISO 14001, dan ISO 45001"
-             loading="lazy">
+        <div class="iso-standards-grid" aria-label="Standar sertifikasi Sekurindo">
+          <a class="iso-standard-card" href="assets/documents/certificates/iso-9001-2015.pdf" data-certificate="iso-9001-2015" data-certificate-title="ISO 9001:2015" aria-haspopup="dialog" aria-label="Lihat sertifikat ISO 9001:2015">
+            <svg class="iso-standard-icon" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3 35 9v14c0 8-8 14-15 18C13 37 5 31 5 23V9L20 3Z"/><path d="m13 21 5 5 10-11" stroke-width="2.4"/></svg>
+            <span class="iso-standard-type">ISO</span>
+            <strong class="iso-standard-number">9001:2015</strong>
+            <span class="iso-standard-description">Manajemen Mutu</span>
+          </a>
+          <a class="iso-standard-card" href="assets/documents/certificates/iso-14001-2015.pdf" data-certificate="iso-14001-2015" data-certificate-title="ISO 14001:2015" aria-haspopup="dialog" aria-label="Lihat sertifikat ISO 14001:2015">
+            <svg class="iso-standard-icon" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3 35 9v14c0 8-8 14-15 18C13 37 5 31 5 23V9L20 3Z"/><path d="m13 21 5 5 10-11" stroke-width="2.4"/></svg>
+            <span class="iso-standard-type">ISO</span>
+            <strong class="iso-standard-number">14001:2015</strong>
+            <span class="iso-standard-description">Manajemen Lingkungan</span>
+          </a>
+          <a class="iso-standard-card" href="assets/documents/certificates/iso-45001-2018.pdf" data-certificate="iso-45001-2018" data-certificate-title="ISO 45001:2018" aria-haspopup="dialog" aria-label="Lihat sertifikat ISO 45001:2018">
+            <svg class="iso-standard-icon" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3 35 9v14c0 8-8 14-15 18C13 37 5 31 5 23V9L20 3Z"/><path d="m13 21 5 5 10-11" stroke-width="2.4"/></svg>
+            <span class="iso-standard-type">ISO</span>
+            <strong class="iso-standard-number">45001:2018</strong>
+            <span class="iso-standard-description">Keselamatan &amp; Kesehatan Kerja</span>
+          </a>
+        </div>
         <a class="outline-button" href="pages/sertifikasi.html">Lihat Selengkapnya</a>
       </div>
     </div>
@@ -154,14 +171,14 @@
   <section class="strength-section section-space"><div class="container"><h2 class="section-title left">KEKUATAN KAMI</h2>
     <div class="strength-grid"><div class="strength-photo"><img src="assets/images/import/gallery/rkz1704.webp" alt="Personel keamanan Sekurindo" loading="lazy"></div>
       <div class="strength-list">
-        <p><span aria-hidden="true"></span> Sertifikat ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018.</p>
-        <p><span aria-hidden="true"></span> Motto <em>“Security Through Services”</em> yang berfokus pada layanan yang excellent.</p>
-        <p><span aria-hidden="true"></span> <em>Call Center</em> 24 jam yang siap melayani pelanggan.</p>
-        <p><span aria-hidden="true"></span> Lembaga pelatihan bersertifikat ISO 9001:2015 di Bekasi dan Bojonegoro yang menerapkan motto “Tiada Hari Tanpa Latihan”.</p>
-        <p><span aria-hidden="true"></span> Semua persyaratan (<em>legitimated</em>) yang dibutuhkan.</p>
-        <p><span aria-hidden="true"></span> Manajemen yang berpengalaman mengelola pengamanan di sebagian besar wilayah Indonesia, terutama di Indonesia Bagian Barat.</p>
-        <p><span aria-hidden="true"></span> Pasukan BKO (<em>quick respond</em>) yang siap siaga.</p>
-        <p><span aria-hidden="true"></span> Seluruh anggota yang terdidik/terlatih dan tampil profesional serta berkompetensi di bidangnya.</p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Sertifikat ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Motto <em>“Security Through Services”</em> yang berfokus pada layanan yang excellent.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text"><em>Call Center</em> 24 jam yang siap melayani pelanggan.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Lembaga pelatihan bersertifikat ISO 9001:2015 di Bekasi dan Bojonegoro yang menerapkan motto “Tiada Hari Tanpa Latihan”.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Semua persyaratan (<em>legitimated</em>) yang dibutuhkan.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Manajemen yang berpengalaman mengelola pengamanan di sebagian besar wilayah Indonesia, terutama di Indonesia Bagian Barat.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Pasukan BKO (<em>quick respond</em>) yang siap siaga.</span></p>
+        <p><span aria-hidden="true"></span> <span class="strength-text">Seluruh anggota yang terdidik/terlatih dan tampil profesional serta berkompetensi di bidangnya.</span></p>
       </div>
     </div>
   </div></section>
@@ -187,6 +204,11 @@
       <a class="primary-button" href="pages/kontak.html" data-track="cta-home-bottom">Mulai Rasa Aman Hari Ini</a>
     </div>
   </section>
+  <dialog id="certificate-dialog" class="certificate-dialog" aria-labelledby="certificate-dialog-title" data-lenis-prevent>
+    <div class="certificate-dialog-head"><h2 id="certificate-dialog-title">Sertifikat</h2><button type="button" class="certificate-close" aria-label="Tutup sertifikat" autofocus>×</button></div>
+    <div class="certificate-dialog-body" data-lenis-prevent><img id="certificate-dialog-image" alt=""></div>
+    <div class="certificate-dialog-actions"><a id="certificate-dialog-pdf" class="certification-open-button" download>Unduh PDF asli</a></div>
+  </dialog>
 </main>
 
 
@@ -233,7 +255,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=132"></script>
 <script defer src="/assets/js/animations.bundle.js?v=1"></script>
 </body>
 </html>

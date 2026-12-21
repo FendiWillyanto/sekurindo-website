@@ -11,3 +11,6 @@
 9. Pastikan domain valid, HTTPS aktif, website dapat diakses, dan tes email jika layanan email masih aktif.
 
 Tidak ada konfigurasi DNS atau deployment eksternal yang diubah oleh paket ini.
+
+## v1.3.1
+Sebelum uji form kontak di preview/production, ikuti VERCEL-CONTACT-SETUP.md. DNS dan domain masing-masing tetap terpisah.
