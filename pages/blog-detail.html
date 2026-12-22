@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#202139">
+    <meta name="description" content="Artikel dan wawasan PT. Sekurindo Duta Utama Perkasa.">
+
+    <title>Artikel | PT. SEKURINDO</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../assets/css/theme-reference.css">
+    <link rel="stylesheet" href="../assets/css/site-overrides.css?v=144">
+    <link rel="stylesheet" href="../assets/css/qa-refinements.css?v=135">
+
+    <!-- Additional CSS -->
+    <link rel="stylesheet" href="/assets/css/animations.css?v=1">
+    <link rel="stylesheet" href="/assets/css/glass.css?v=3">
+
+    <!-- Blog Detail CSS: load LAST -->
+    <link rel="stylesheet" href="../assets/css/blog-detail-refinements.css?v=2">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="/assets/images/branding/favicon-32.png">
+
+</head>
+
+<body data-base="../">
+
+<a class="skip-link" href="#main-content">
+    Lewati ke konten
+</a>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <!-- Logo -->
+        <a class="site-brand"
+           href="../index.html"
+           aria-label="Sekurindo - Home">
+
+            <img
+                src="../assets/images/branding/sekurindo-logo.png"
+                alt="Sekurindo">
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            aria-label="Buka menu navigasi">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation -->
+        <nav
+            class="primary-navigation"
+            id="primary-navigation"
+            aria-label="Navigasi utama">
+
+            <ul class="sek-nav-list">
+
+                <li>
+                    <a href="../index.html">Home</a>
+                </li>
+
+                <li class="has-submenu">
+
+                    <a href="bidang-keamanan.html"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+
+                        Bidang Kami
+                        <span class="sek-chevron"
+                              aria-hidden="true"></span>
+                    </a>
+
+                    <ul class="sub-menu">
+
+                        <li>
+                            <a href="bidang-keamanan.html">
+                                Keamanan
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="bidang-kebersihan.html">
+                                Kebersihan
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="sumber-daya-manusia.html">
+                                Sumber Daya Manusia
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="blog.html">Blog</a>
+                </li>
+
+                <li>
+                    <a href="kontak.html">Kontak Kami</a>
+                </li>
+
+                <!-- Mobile CTA -->
+                <li class="mobile-nav-cta-item">
+
+                    <a class="mobile-nav-cta"
+                       href="kontak.html#contact-form"
+                       data-contact-form-trigger>
+
+                        <svg class="mail-icon"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <rect x="2.5" y="4.5"
+                                  width="19" height="15" rx="2"/>
+
+                            <path d="m3.5 6 8.5 7 8.5-7"/>
+                        </svg>
+
+                        Kirim Pesan
+
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <a class="header-cta"
+           href="kontak.html#contact-form">
+
+            <svg class="mail-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="2.5" y="4.5"
+                      width="19" height="15" rx="2"/>
+
+                <path d="m3.5 6 8.5 7 8.5-7"/>
+            </svg>
+
+            Kirim Pesan
+
+        </a>
+
+    </div>
+</header>
+
+
+<!-- =====================================
+     BLOG DETAIL CONTENT
+===================================== -->
+
+<main id="main-content" class="blog-detail-page">
+
+    <div class="container blog-detail-container">
+
+        <!-- Back Navigation -->
+        <a class="blog-back-link" href="blog.html">
+            <span aria-hidden="true">←</span>
+            Kembali ke Blog
+        </a>
+
+        <!-- Article -->
+        <article
+            id="blog-detail-article"
+            class="blog-detail-article"
+            aria-live="polite">
+
+            <p class="blog-detail-loading">
+                Memuat artikel...
+            </p>
+
+        </article>
+
+    </div>
+
+    <!-- Blog Data Container -->
+    <div hidden aria-hidden="true">
+
+        <div id="blog-featured"></div>
+
+        <div id="blog-posts" data-blog-list></div>
+
+        <div id="blog-empty"></div>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <!-- About -->
+        <div class="footer-about">
+
+            <a class="footer-brand-link"
+               href="../index.html"
+               aria-label="Sekurindo - Home">
+
+                <img
+                    class="footer-brand-logo"
+                    src="../assets/images/branding/sekurindo-footer-logo.svg"
+                    alt="Sekurindo">
+            </a>
+
+            <p>
+                PT. Sekurindo Duta Utama Perkasa menyediakan
+                layanan keamanan, kebersihan, dan sumber daya
+                manusia untuk mendukung operasional perusahaan
+                secara profesional, terpercaya, dan berkelanjutan.
+            </p>
+
+        </div>
+
+
+        <!-- Footer Menu -->
+        <nav class="footer-column footer-menu-column"
+             aria-label="Menu footer">
+
+            <h3>Menu</h3>
+
+            <a href="../index.html">Home</a>
+
+            <a href="bidang-keamanan.html">
+                Bidang Keamanan
+            </a>
+
+            <a href="bidang-kebersihan.html">
+                Bidang Kebersihan
+            </a>
+
+            <a href="sumber-daya-manusia.html">
+                Sumber Daya Manusia
+            </a>
+
+            <a href="blog.html">Blog</a>
+
+
+      <a href="sertifikasi.html">Sertifikasi &amp; Akreditasi</a>
+      <a href="../assets/documents/sekurindo-company-profile-2025.pdf" target="_blank" rel="noopener">Company Profile</a></nav>
+
+
+        <!-- Footer Contact -->
+        <div class="footer-column footer-contact-column">
+
+            <h3>
+                <a class="footer-contact-heading"
+                   href="kontak.html">
+                    Kontak Kami
+                </a>
+            </h3>
+
+            <!-- Email -->
+            <a class="footer-contact-item"
+               href="mailto:marketing@sekurindo.co.id">
+
+                <span class="footer-contact-icon">
+
+                    <svg class="footer-icon-svg"
+                         viewBox="0 0 24 24"
+                         width="22"
+                         height="22"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5"
+                              width="18" height="14" rx="2"/>
+
+                        <path d="m4 7 8 6 8-6"/>
+
+                    </svg>
+
+                </span>
+
+                <span>marketing@sekurindo.co.id</span>
+
+            </a>
+
+
+            <!-- Phone -->
+            <a class="footer-contact-item"
+               href="tel:+62215764437">
+
+                <span class="footer-contact-icon">
+
+                    <svg class="footer-icon-svg"
+                         viewBox="0 0 24 24"
+                         width="22"
+                         height="22"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M6.6 3.5 9 3l2 4.4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 15l-.5 2.4a2 2 0 0 1-2.2 1.6C10.5 18.2 5.8 13.5 5 5.7a2 2 0 0 1 1.6-2.2Z"/>
+
+                    </svg>
+
+                </span>
+
+                <span>+62 21 5764437</span>
+
+            </a>
+
+
+            <!-- Address -->
+            <a class="footer-contact-item footer-address"
+               href="https://www.google.com/maps/search/?api=1&amp;query=Kantor+Taman+A9+Unit+D+Lt.+3%2C+Kawasan+Mega+Kuningan%2C+Jakarta+12950"
+               target="_blank"
+               rel="noopener"
+               aria-label="Lihat lokasi kantor Sekurindo di Google Maps">
+
+                <span class="footer-contact-icon">
+
+                    <svg class="footer-icon-svg"
+                         viewBox="0 0 24 24"
+                         width="22"
+                         height="22"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+
+                        <circle cx="12" cy="10" r="2.5"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+                    Kantor Taman A9 Unit D Lt. 3,
+                    Kawasan Mega Kuningan,
+                    Jakarta 12950.
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+
+        <div class="footer-bottom-inner">
+
+            <span class="footer-copyright">
+
+                Copyright ©
+
+                <span data-current-year>2026</span>
+
+                PT. SEKURINDO DUTA UTAMA PERKASA
+
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="../assets/js/site.js?v=144"></script>
+
+<script src="../assets/js/blog-detail.js?v=1"></script>
+
+<script defer src="/assets/js/animations.bundle.js?v=1"></script>
+
+</body>
+</html>

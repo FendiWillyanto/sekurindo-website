@@ -457,83 +457,28 @@ textarea:focus-visible, select:focus-visible {
   background:#f6f6f8;
   border-radius:16px;
 }
-.blog-article-modal{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:grid;
-  place-items:center;
-  padding:28px;
-}
-.blog-article-backdrop{
-  position:absolute;
-  inset:0;
-  background:rgba(17,19,34,.78);
-  backdrop-filter:blur(5px);
-}
-.blog-article-dialog{
-  position:relative;
-  z-index:1;
-  width:min(920px,100%);
-  max-height:min(92vh,1000px);
-  overflow:auto;
-  border-radius:18px;
-  background:#fff;
-  box-shadow:0 30px 90px rgba(0,0,0,.3);
-}
-.blog-article-close{
-  position:absolute;
-  z-index:2;
-  top:14px;
-  right:14px;
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:50%;
-  background:rgba(20,21,36,.88);
-  color:#fff;
-  font-size:30px;
-  line-height:1;
-  cursor:pointer;
-}
-.blog-article-cover{
-  display:block;
-  width:100%;
-  height:360px;
-  object-fit:cover;
-  object-position:center 35%;
-  background:#e8e9ed;
-}
-.blog-article-content{
-  max-width:780px;
-  margin:0 auto;
-  padding:38px 34px 48px;
-}
-.blog-article-content time{
-  display:block;
-  margin-bottom:14px;
-  color:#858793;
-  font-size:14px;
-}
-.blog-article-content h1{
-  margin:0 0 24px;
-  color:#30323b;
-  font:800 clamp(28px,4vw,42px)/1.14 Manrope,sans-serif;
-  letter-spacing:-.04em;
-}
-.blog-article-content p{
-  margin:0 0 18px;
-  color:#555861;
-  font-size:16px;
-  line-height:1.9;
-}
-body.blog-modal-open{overflow:hidden}
+
+/* Dedicated blog article page */
+.blog-detail-page{background:#fff;padding:clamp(34px,6vw,76px) 0 80px}
+.blog-detail-container{max-width:980px}
+.blog-back-link{display:inline-flex;align-items:center;gap:8px;color:#34364b;font-weight:700;text-decoration:none;margin-bottom:26px}
+.blog-back-link:hover{text-decoration:underline}
+.blog-detail-article{background:#fff}
+.blog-detail-header{max-width:820px;margin:0 auto 30px}
+.blog-detail-eyebrow{margin:0 0 12px;color:#a67b18;font-size:12px;font-weight:800;letter-spacing:.16em}
+.blog-detail-header h1{margin:0 0 16px;color:#25263a;font:800 clamp(30px,5vw,48px)/1.14 Manrope,sans-serif;letter-spacing:-.035em}
+.blog-detail-header time{color:#777b88;font-size:14px}
+.blog-detail-cover{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:16px;background:#eef0f3;margin:0 auto 34px}
+.blog-detail-content{max-width:820px;margin:0 auto;color:#4c4f5b;font-size:17px;line-height:1.9}
+.blog-detail-content p{margin:0 0 20px}
+.blog-detail-footer{max-width:820px;margin:36px auto 0;border-top:1px solid #e7e8ec;padding-top:24px}
+.blog-detail-loading,.blog-detail-not-found{padding:40px 0;text-align:center;color:#555}
+.blog-detail-not-found h1{color:#25263a}
 @media(max-width:760px){
-  .blog-article-modal{padding:12px}
-  .blog-article-dialog{max-height:94vh;border-radius:14px}
-  .blog-article-cover{height:230px}
-  .blog-article-content{padding:26px 22px 34px}
-  .blog-article-content p{font-size:14px;line-height:1.8}
+ .blog-detail-page{padding:28px 0 54px}
+ .blog-detail-header h1{font-size:clamp(27px,8vw,36px)}
+ .blog-detail-cover{max-height:300px;border-radius:12px;margin-bottom:24px}
+ .blog-detail-content{font-size:15px;line-height:1.8}
 }
 
 /* ==========================================
@@ -2702,4 +2647,387 @@ body.blog-modal-open{overflow:hidden}
     padding: 0 19px;
     font-size: 14px;
   }
+}
+
+/* AUD-07: keep the focused contact form clear of the sticky header. */
+#contact-form { scroll-margin-top: 110px; }
+
+
+/* Mobile navigation CTA: match the supplied Sekurindo menu reference. */
+.mobile-nav-cta-item { display: none; }
+@media (max-width: 1050px) {
+  .site-header .mobile-nav-cta-item {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 18px 0 0;
+    margin-top: 2px;
+  }
+  .site-header .sek-nav-list > .mobile-nav-cta-item > .mobile-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    min-height: 54px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #202139;
+    color: #fff !important;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .site-header .mobile-nav-cta .mail-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex: 0 0 22px;
+  }
+  .site-header .mobile-nav-cta:hover,
+  .site-header .mobile-nav-cta:focus-visible {
+    background: #30324f;
+    color: #fff !important;
+  }
+}
+
+/* Mobile navigation reference layout v143: CTA is a sibling of the main links. */
+@media (max-width: 1050px) {
+  .site-header .sek-nav-list > .mobile-nav-cta-item {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 18px 0 4px;
+    border: 0;
+  }
+  .site-header .sek-nav-list > .mobile-nav-cta-item > .mobile-nav-cta {
+    display: inline-flex;
+    width: auto;
+    min-height: 54px;
+    padding: 0 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #202139;
+    color: #fff !important;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+}
+
+/* Center Contact Form */
+.contact-form-container {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.contact-form-wrap {
+    width: 100% !important;
+    max-width: 850px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-form-container,
+    .contact-form-wrap {
+        width: calc(100% - 32px) !important;
+        max-width: none !important;
+    }
+}
+
+/* ==========================================
+   SEKURINDO - CONTACT FORM BORDER FIX
+   Target class sesuai CSS proyek
+========================================== */
+
+/* Hilangkan border bawaan form */
+.contact-form-wrap .sek-contact-form {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Hilangkan garis fieldset */
+.contact-form-wrap .sek-contact-form fieldset,
+.contact-form-wrap .sek-contact-form fieldset:focus,
+.contact-form-wrap .sek-contact-form fieldset:focus-within {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+/* Hilangkan garis dari wrapper internal */
+.contact-form-wrap .sek-contact-form .form-group,
+.contact-form-wrap .sek-contact-form .form-row,
+.contact-form-wrap .sek-contact-form .form-fields {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Hilangkan pseudo-element yang mungkin membentuk garis */
+.contact-form-wrap .sek-contact-form::before,
+.contact-form-wrap .sek-contact-form::after,
+.contact-form-wrap .sek-contact-form fieldset::before,
+.contact-form-wrap .sek-contact-form fieldset::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Jangan hilangkan indikator fokus input */
+.contact-form-wrap .sek-contact-form input:focus-visible,
+.contact-form-wrap .sek-contact-form textarea:focus-visible,
+.contact-form-wrap .sek-contact-form select:focus-visible {
+    outline: 2px solid #f4e83f !important;
+    outline-offset: 2px;
+}
+
+/* Pertahankan tampilan kartu glass luar */
+.contact-form-wrap {
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 22px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* ============================================
+   FINAL FIX - GOOGLE MAP FULL SIZE
+   ============================================ */
+
+@media screen {
+
+    #main-content .offices-section .office-row .office-map {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 420px !important;
+        min-height: 420px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border-radius: 20px !important;
+        background: #e9e8e5 !important;
+        box-sizing: border-box !important;
+    }
+
+    #main-content .offices-section .office-row .office-map > iframe {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #main-content .offices-section .office-row .office-map {
+        width: 100% !important;
+        height: 320px !important;
+        min-height: 320px !important;
+    }
+
+}
+
+
+/* ============================================
+   GOOGLE MAP - INTERNAL CONTENT FILL FIX
+   ============================================ */
+
+#main-content .offices-section .office-row .office-map {
+    position: relative !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background: #e9e8e5 !important;
+}
+
+#main-content .offices-section .office-row .office-map iframe {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    transform: scale(1.34) !important;
+    transform-origin: top left !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #main-content .offices-section .office-row .office-map iframe {
+        transform: scale(1.34) !important;
+    }
+}
+
+
+
+/* ==========================================
+   AUD-23 BREADCRUMB STYLE
+========================================== */
+
+.audit-breadcrumb {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(100% - 40px, 1200px);
+    margin: 18px auto 22px;
+    padding: 12px 0;
+    color: #777987;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.audit-breadcrumb a {
+    color: #34354d;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.audit-breadcrumb a:hover {
+    color: #a4812b;
+}
+
+.audit-breadcrumb span[aria-hidden="true"] {
+    color: #a4812b;
+    font-size: 17px;
+}
+
+.audit-breadcrumb [aria-current="page"] {
+    color: #a4812b;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .audit-breadcrumb {
+        width: calc(100% - 32px);
+        gap: 7px;
+        font-size: 12px;
+        margin: 12px auto 16px;
+    }
+}
+
+/* ==========================================
+   AUD-12 - PREMIUM PRIVACY CHECKBOX
+========================================== */
+
+.privacy-consent-box {
+    margin: 22px 0 18px !important;
+    padding: 16px 18px !important;
+    background: rgba(255,255,255,0.035) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: 12px !important;
+}
+
+.privacy-consent-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    color: #F4F4F7 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    cursor: pointer;
+}
+
+.privacy-consent-label input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    min-width: 19px !important;
+    max-width: 19px !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    border: 1.5px solid rgba(255,255,255,0.55) !important;
+    border-radius: 5px !important;
+    background: rgba(255,255,255,0.06) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.privacy-consent-label input[type="checkbox"]:checked {
+    background: #B99A54 !important;
+    border-color: #B99A54 !important;
+}
+
+.privacy-consent-label input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #25263D;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.privacy-consent-label input[type="checkbox"]:focus-visible {
+    outline: 2px solid #D5B66E !important;
+    outline-offset: 3px;
+}
+
+.privacy-consent-label span {
+    flex: 1;
+    color: #F4F4F7 !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+}
+
+.privacy-consent-label a {
+    color: #D5B66E !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+.privacy-consent-label a:hover {
+    color: #F1D99A !important;
+}
+
+@media(max-width:600px) {
+    .privacy-consent-box {
+        padding: 13px !important;
+    }
+
+    .privacy-consent-label span {
+        font-size: 12px !important;
+    }
 }
