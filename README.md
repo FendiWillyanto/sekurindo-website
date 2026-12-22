@@ -30,8 +30,8 @@ Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dash
 
 ## Catatan teknis
 - Website menggunakan file statis dan dapat di-host di Vercel tanpa backend.
-- Form kontak menggunakan tautan `mailto:` untuk membuka aplikasi email pengunjung, bukan mengirim data ke server.
-- Artikel blog awal ditampilkan dari data bawaan JavaScript. Pengelolaan artikel secara online memerlukan CMS atau backend terpisah.
+- Form kontak mengirim data melalui `POST /api/contact` ke fungsi Vercel, lalu meneruskan pesan ke marketing@sekurindo.co.id melalui Resend. Pengiriman membutuhkan `RESEND_API_KEY` dan `RESEND_FROM_EMAIL` di Environment Variables Vercel.
+- Artikel blog awal ditampilkan dari data bawaan JavaScript/localStorage. Setiap artikel memiliki halaman detail dengan URL unik berbasis ID. Pengelolaan artikel lintas perangkat memerlukan CMS atau backend terpisah.
 - Tidak ada akun admin, akun HR, atau autentikasi pengguna pada paket ini.
 
 ## Struktur folder
@@ -81,3 +81,12 @@ Paket ini hanya untuk website publik. Halaman CMS/admin, login, registrasi, dash
 ## v1.3.4 — Normalisasi logo ISO 14001
 - Bingkai putih seragam dan logo ISO 14001 diperbesar dengan clipping melingkar CSS agar sebanding dengan ISO 45001. File gambar asli dipertahankan utuh.
 - Cache-busting stylesheet beranda diperbarui. Dialog sertifikat/PDF, UKAS dan pengaturan deployment tetap.
+
+
+## Revisi 22 Desember 2026
+- Artikel blog dibuka pada halaman detail tersendiri, bukan modal.
+- Logo Pertamina EP Cepu yang terduplikasi dan salah label telah dihapus; logo Pertamina Patra Logistik tetap dipertahankan sebagai entitas berbeda.
+- Form kontak mengirim pesan ke Marketing melalui Vercel Function dan Resend, dengan pilihan layanan serta kota/lokasi proyek.
+- Sertifikat ISO 14001:2015 dan ISO 45001:2018 diperbarui menggunakan dokumen yang diberikan pada 22 Desember 2026.
+- Paket website publik ini tidak memuat halaman atau modul Karir/rekrutmen; tidak ada section Karir aktif pada source yang diterima.
+- Refactoring dibatasi pada kode yang terkait revisi agar tampilan dan fungsi lain tidak berubah tanpa dasar.

@@ -1,5 +1,5 @@
 # Sekurindo v1.3.1 — Aktifkan pengiriman formulir
-Form menggunakan POST JSON ke /api/contact (Vercel Node.js Function), lalu Resend mengirim email ke marketing@sekurindo.co.id. Tidak memakai akun atau API key GWS. Link alamat email eksplisit tetap mailto untuk pengunjung yang memilih mengirim email manual.
+Form menggunakan POST JSON ke /api/contact (Vercel Node.js Function), lalu Resend mengirim email langsung ke marketing@sekurindo.co.id. Form tidak membuka aplikasi email pengunjung. Tidak memakai akun atau API key GWS. Link alamat email eksplisit tetap mailto untuk pengunjung yang memilih mengirim email manual.
 
 1. Buka https://resend.com/domains dan tambahkan domain/subdomain pengirim milik Sekurindo; misalnya notify.sekurindo.com jika DNS dikelola sendiri. Pastikan administrator menyetujui konfigurasi. Tambahkan hanya record verifikasi pengiriman yang Resend minta, tanpa mengganti MX root, SPF lama, atau nameserver secara sembarangan.
 2. Setelah Verified, buat API key Sending access, dibatasi ke domain tersebut: https://resend.com/api-keys.

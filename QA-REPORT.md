@@ -1,4 +1,27 @@
-# QA — branding dan animasi
+# QA — revisi 22 Desember 2026
+
+## Perubahan yang diterapkan
+- Artikel blog diarahkan ke `pages/blog-detail.html?id=<article-id>` dan konten ditampilkan pada halaman terpisah; renderer modal artikel dihapus.
+- Logo Pertamina EP Cepu yang sama tetapi salah diberi label PP Construction Investment dihapus dari daftar klien. Logo Pertamina EP Cepu yang benar dan Pertamina Patra Logistik tetap ada.
+- Form kontak mengirim JSON ke `/api/contact`; fungsi Vercel Node.js meneruskan permintaan ke Marketing melalui Resend. Form ditambah pilihan layanan dan kota/lokasi.
+- Preview dan PDF ISO 14001:2015 serta ISO 45001:2018 diganti menggunakan dua sertifikat yang diberikan pada 22 Desember 2026.
+- Tidak ada halaman/modul Karir atau recruitment pada source ZIP yang diperiksa. Fitur tersebut tidak dibuat ulang atau ditampilkan.
+- Perapian kode dibatasi pada komponen yang terdampak agar tidak mengubah desain keseluruhan.
+
+## Pemeriksaan lokal
+- `node --check` lulus untuk `site.js`, `blog-detail.js`, `animations.bundle.js`, `motion-source/animations.js`, dan `api/contact.mjs`.
+- Uji endpoint API: GET menghasilkan 405 (sesuai endpoint POST-only); POST tanpa konfigurasi Resend menghasilkan 503 (sesuai karena environment variable belum disediakan).
+- Kedua PDF sertifikat berhasil dibuat dan memiliki signature PDF `%PDF-1.4`.
+- Pemeriksaan referensi aset: logo duplikat tidak lagi direferensikan; file detail blog baru tersedia.
+
+## Belum dapat diverifikasi dari ZIP lokal
+- Pengiriman email nyata belum diuji karena `RESEND_API_KEY` dan `RESEND_FROM_EMAIL` hanya dapat disediakan pada Vercel.
+- Tidak ada database dalam project. Form saat ini meneruskan pesan langsung ke email Marketing melalui Resend, bukan menyimpan lead ke database.
+- Halaman Karir lama di domain/situs terpisah tidak ada di source ZIP ini sehingga tidak dapat diubah dari paket ini.
+- Pengujian visual lintas browser/perangkat dan deployment production masih perlu dilakukan setelah deploy.
+
+---
+
 
 Pengujian lokal via Chromium headless, HTTP server statis:
 - Desktop 1440x900: 9 dokumen HTML, termasuk kedua file 404, berhasil memuat bundle animasi; tidak ada error JavaScript, response lokal 4xx, gambar selesai dimuat yang rusak, atau overflow horizontal yang terdeteksi.
@@ -55,3 +78,34 @@ Batas pengujian: bukan uji perangkat fisik, koneksi produksi Vercel, pengiriman 
 ## v1.3.4 — Normalisasi logo ISO 14001
 - Perubahan terfokus pada HTML beranda dan CSS logo: bingkai tetap persegi putih, diameter emblem ISO 14001 diperbesar menjadi hampir 100% area dalam, latar persegi abu-abu disembunyikan dengan clip bundar. Tidak mengubah file logo asli.
 - Uji statis referensi lokal, sintaks JavaScript, dan integritas arsip dilakukan. Browser headless tidak tersedia; tampilan aktual perlu dicek di Chrome sebelum deployment produksi.
+
+## v1.3.5 — Perapian halaman detail Blog
+- `node --check assets/js/blog-detail.js`: lulus.
+- Referensi stylesheet `blog-detail-refinements.css` pada `pages/blog-detail.html`: tersedia dan cocok.
+- CSS baru membatasi lebar editorial, menyelaraskan judul dan gambar, memperbaiki tipografi/spacing, serta menyediakan breakpoint mobile.
+- Browser screenshot otomatis tidak berhasil dijalankan pada lingkungan ini; hasil visual tetap perlu diperiksa di Chrome desktop dan HP setelah deploy/staging.
+- Perubahan ini khusus halaman detail artikel, tidak mengubah halaman listing Blog.
+
+
+## AUD-07 verification (22 December 2026)
+
+| Check | Result | Notes |
+|---|---|---|
+| Header CTA on homepage | PASS (static) | Target is `pages/kontak.html#contact-form`. |
+| Header CTA on internal pages | PASS (static) | Targets `kontak.html#contact-form`. |
+| Header CTA on contact page | PASS (code inspection) | Same-document click is prevented from navigating/reloading; History API updates the hash and the form is focused. |
+| Direct `#contact-form` URL | PASS (code inspection) | On load, the page scrolls to and focuses the form. |
+| Form values | PASS (code inspection) | Handler does not reset or mutate form controls; reset remains only in successful submit handling. |
+| JavaScript syntax | PASS | `node --check assets/js/site.js`. |
+| Real browser interaction/video | NOT RUN | Browser automation was not available in this environment; perform the three acceptance scenarios on staging and capture evidence before marking AUD-07 Complete. |
+
+
+## AUD-07 follow-up (22 December 2026)
+
+- Header CTA handling now uses a capture-phase delegated listener for `a[data-contact-form-trigger][href]`, so the same-document contact CTA is intercepted before other click handlers.
+- Same-document contact CTA updates the hash with the History API, scrolls to the form, and moves focus without document navigation.
+- Homepage CTA remains a normal navigation to the contact page anchor because the homepage does not contain the form.
+- Script cache version bumped to `v=141` on all HTML pages.
+- `node --check assets/js/site.js`: PASS.
+- Browser interaction / Network evidence: NOT RUN in this environment; manual verification remains required before marking AUD-07 Complete.
+- See `AUD-07-TEST-PLAN.md` for acceptance test steps.

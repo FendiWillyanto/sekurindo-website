@@ -1,6 +1,8 @@
 
 (function(){
   const KEYS={content:'sekurindo.content.v1',posts:'sekurindo.posts.v1',analytics:'sekurindo.analytics.v1',audit:'sekurindo.audit.v1',settings:'sekurindo.settings.v1'};
+  // Shared across DOM-ready handlers so successful submission can clear the saved draft.
+  const CONTACT_DRAFT_KEY = 'sekurindo:contact-form:draft:v1';
   const defaults={
     home:{heroTitle:'<span>PROFESIONAL</span> DAN<br><span>BERINTEGRITAS</span> SIAP<br>MENJADI MITRA TERBAIK<br>UNTUK PERUSAHAAN ANDA',heroButton:'Hubungi Kami Sekarang',isoTitle:'SERTIFIKASI & AKREDITASI',isoText:'Kami mengutamakan kepuasan pelanggan dengan memberikan pelayanan terbaik. Tenaga Satuan Pengamanan kami dibekali pelatihan yang lengkap dan terkini, serta selalu mengikuti standar tinggi ISO 9001:2015, ISO 14001:2015, dan ISO 45001:2018. Demi kepuasan pelanggan, kami juga memberikan fleksibilitas untuk mengganti sumber daya manusia yang kurang sesuai.'},
     security:{heroTitle:'BIDANG KEAMANAN',heroText:'MEMBERIKAN <strong>TENAGA KERJA PROFESIONAL</strong> DI BIDANG KEAMANAN YANG MEMILIKI INTEGRITAS, KERJA KERAS, KETANGGUHAN, KEPERCAYAAN DIRI, DAN KEDISIPLINAN.'},
@@ -65,7 +67,7 @@
       if(!value)return '';
       const date=new Date(value);
       if(Number.isNaN(date.getTime()))return '';
-      return date.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+      return date.toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'});
     };
     const stripHtml=(value)=>String(value??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const excerptOf=(post,count)=>{
@@ -76,38 +78,7 @@
       const value=post.image||post.imagePath||post.thumbnail||post.cover||post.photo||fallback;
       return String(value||fallback).trim()||fallback;
     };
-    const openArticle=(post)=>{
-      const old=document.getElementById('blog-article-modal');
-      if(old)old.remove();
-      const paragraphs=String(post.content||post.excerpt||'').split(/\n\s*\n/).filter(Boolean);
-      const modal=document.createElement('div');
-      modal.className='blog-article-modal';
-      modal.id='blog-article-modal';
-      modal.setAttribute('role','dialog');
-      modal.setAttribute('aria-modal','true');
-      modal.setAttribute('aria-label',post.title);
-      modal.innerHTML=`<div class="blog-article-backdrop" data-close-blog></div>
-        <article class="blog-article-dialog">
-          <button class="blog-article-close" type="button" aria-label="Tutup artikel" data-close-blog>×</button>
-          <img class="blog-article-cover" src="${escapeHtml(imageOf(post))}" alt="${escapeHtml(post.title)}">
-          <div class="blog-article-content">
-            <time>${escapeHtml(formatDate(post.updated||post.created))}</time>
-            <h1>${escapeHtml(post.title)}</h1>
-            ${paragraphs.map(part=>`<p>${escapeHtml(stripHtml(part))}</p>`).join('')}
-          </div>
-        </article>`;
-      document.body.appendChild(modal);
-      document.body.classList.add('blog-modal-open');
-      const close=()=>{
-        modal.remove();
-        document.body.classList.remove('blog-modal-open');
-        document.removeEventListener('keydown',onKey);
-      };
-      const onKey=(event)=>{if(event.key==='Escape')close();};
-      modal.querySelectorAll('[data-close-blog]').forEach(el=>el.addEventListener('click',close));
-      document.addEventListener('keydown',onKey);
-      modal.querySelector('.blog-article-close').focus();
-    };
+
 
     if(!posts.length){
       if(empty)empty.hidden=false;
@@ -120,37 +91,122 @@
     const [lead,...rest]=posts;
     if(featured){
       featured.hidden=false;
-      featured.innerHTML=`<a class="blog-featured-image" href="#" data-read-post="${escapeHtml(lead.id)}" aria-label="Baca artikel: ${escapeHtml(lead.title)}"><img src="${escapeHtml(imageOf(lead))}" alt="${escapeHtml(lead.title)}" loading="eager"></a>
+      featured.innerHTML=`<a class="blog-featured-image" href="blog-detail.html?id=${encodeURIComponent(lead.id)}" aria-label="Baca artikel: ${escapeHtml(lead.title)}"><img src="${escapeHtml(imageOf(lead))}" alt="${escapeHtml(lead.title)}" loading="eager"></a>
         <div class="blog-featured-copy">
-          <h2><a href="#" data-read-post="${escapeHtml(lead.id)}">${escapeHtml(lead.title)}</a></h2>
+          <h2><a href="blog-detail.html?id=${encodeURIComponent(lead.id)}">${escapeHtml(lead.title)}</a></h2>
           <time>${escapeHtml(formatDate(lead.updated||lead.created))}</time>
           <p>${escapeHtml(excerptOf(lead,330))}</p>
-          <a class="read-more" href="#" data-read-post="${escapeHtml(lead.id)}">Baca selengkapnya →</a>
+          <a class="read-more" href="blog-detail.html?id=${encodeURIComponent(lead.id)}">Baca selengkapnya →</a>
         </div>`;
     }
 
     list.innerHTML=rest.map(p=>`<article class="blog-card blog-post-card">
-      <a class="blog-image" href="#" data-read-post="${escapeHtml(p.id)}" aria-label="Baca artikel: ${escapeHtml(p.title)}">
+      <a class="blog-image" href="blog-detail.html?id=${encodeURIComponent(p.id)}" aria-label="Baca artikel: ${escapeHtml(p.title)}">
         <img src="${escapeHtml(imageOf(p))}" alt="${escapeHtml(p.title)}" loading="lazy">
       </a>
       <div class="blog-card-body">
-        <h2><a href="#" data-read-post="${escapeHtml(p.id)}">${escapeHtml(p.title)}</a></h2>
+        <h2><a href="blog-detail.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a></h2>
         <time>${escapeHtml(formatDate(p.updated||p.created))}</time>
         <p>${escapeHtml(excerptOf(p,220))}</p>
-        <a class="read-more" href="#" data-read-post="${escapeHtml(p.id)}">Baca selengkapnya →</a>
+        <a class="read-more" href="blog-detail.html?id=${encodeURIComponent(p.id)}">Baca selengkapnya →</a>
       </div>
     </article>`).join('');
 
-    document.querySelectorAll('[data-read-post]').forEach(a=>a.addEventListener('click',e=>{
-      e.preventDefault();
-      const id=a.getAttribute('data-read-post');
-      const post=posts.find(item=>String(item.id)===String(id));
-      if(post)openArticle(post);
-    }));
   }
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   document.addEventListener('DOMContentLoaded',()=>{
     renderBlog();
+
+    // AUD-07: keep the contact form in the current document when the header CTA is used.
+    // This avoids navigation/reload on /pages/kontak and preserves every field value.
+    const contactForm = document.getElementById('contact-form');
+    // AUD-07: persist contact fields for the current browser tab/session so values
+    // survive navigation from Contact to Home and back to the contact page.
+    const restoreContactDraft = form => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(CONTACT_DRAFT_KEY) || 'null');
+        if (!saved || typeof saved !== 'object') return;
+        Array.from(form.elements).forEach(field => {
+          if (!field.name || !(field.name in saved)) return;
+          if (field.type === 'checkbox' || field.type === 'radio') {
+            field.checked = Array.isArray(saved[field.name])
+              ? saved[field.name].includes(field.value)
+              : saved[field.name] === true || saved[field.name] === field.value;
+          } else {
+            field.value = saved[field.name];
+          }
+        });
+      } catch (_) { /* Ignore unavailable or invalid session storage. */ }
+    };
+    const saveContactDraft = form => {
+      try {
+        const draft = {};
+        Array.from(form.elements).forEach(field => {
+          if (!field.name || field.disabled) return;
+          if (field.type === 'checkbox' || field.type === 'radio') {
+            if (field.checked) {
+              if (!Array.isArray(draft[field.name])) draft[field.name] = [];
+              draft[field.name].push(field.value);
+            }
+          } else {
+            draft[field.name] = field.value;
+          }
+        });
+        sessionStorage.setItem(CONTACT_DRAFT_KEY, JSON.stringify(draft));
+      } catch (_) { /* Form remains usable if storage is unavailable. */ }
+    };
+    if (contactForm) {
+      restoreContactDraft(contactForm);
+      contactForm.addEventListener('input', () => saveContactDraft(contactForm));
+      contactForm.addEventListener('change', () => saveContactDraft(contactForm));
+      // Save immediately before any same-tab navigation away from the form.
+      window.addEventListener('pagehide', () => saveContactDraft(contactForm));
+      window.addEventListener('beforeunload', () => saveContactDraft(contactForm));
+    }
+    const focusContactForm = (updateHash = true) => {
+      if (!contactForm) return;
+      if (updateHash && window.location.hash !== '#contact-form') {
+        window.history.pushState(null, '', '#contact-form');
+      }
+      contactForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.requestAnimationFrame(() => {
+        contactForm.focus({ preventScroll: true });
+        // Keep focus deterministic for keyboard and assistive-technology users.
+        if (document.activeElement !== contactForm) contactForm.focus();
+      });
+    };
+
+    if (contactForm) {
+      // Use a capture-phase delegated handler so header/menu CTA clicks are
+      // intercepted before any other navigation handler can process the link.
+      // Only same-document links are intercepted; Home -> Contact remains a
+      // normal page navigation because the homepage has no #contact-form node.
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[data-contact-form-trigger][href]');
+        if (!link) return;
+
+        let target;
+        try { target = new URL(link.getAttribute('href'), window.location.href); }
+        catch (_) { return; }
+
+        const currentPath = window.location.pathname.replace(/\/$/, '');
+        const targetPath = target.pathname.replace(/\/$/, '');
+        const sameDocument = target.origin === window.location.origin &&
+          targetPath === currentPath && target.hash === '#contact-form';
+        if (!sameDocument) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        focusContactForm(true);
+      }, true);
+
+      // A direct visit to /pages/kontak#contact-form should land on the form too.
+      if (window.location.hash === '#contact-form') {
+        window.requestAnimationFrame(() => focusContactForm(false));
+      }
+    }
+
     const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.primary-navigation');
     if(toggle&&nav){
       toggle.addEventListener('click',()=>{
@@ -160,21 +216,23 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
       });
     }
 
-    // Mobile: tap the chevron to expand/collapse the Bidang Kami submenu.
-    document.querySelectorAll('.sek-nav-list .sek-chevron').forEach(arrow=>{
-      const parentLink=arrow.closest('a');
-      const item=parentLink?.parentElement;
-      if(!parentLink || !item?.querySelector(':scope > .sub-menu')) return;
+    // AUD-33: seluruh trigger Bidang Kami konsisten pada mobile.
+    document.querySelectorAll('.sek-nav-list .has-submenu').forEach(item => {
+      const parentLink = item.querySelector(':scope > a');
+      const submenu = item.querySelector(':scope > .sub-menu');
 
-      parentLink.setAttribute('aria-haspopup','true');
-      parentLink.setAttribute('aria-expanded','false');
+      if (!parentLink || !submenu) return;
 
-      arrow.addEventListener('click',event=>{
-        if(window.matchMedia('(max-width: 1050px)').matches){
+      parentLink.setAttribute('aria-haspopup', 'true');
+      parentLink.setAttribute('aria-expanded', 'false');
+
+      parentLink.addEventListener('click', event => {
+        if (window.matchMedia('(max-width: 1050px)').matches) {
           event.preventDefault();
-          event.stopPropagation();
-          const open=item.classList.toggle('submenu-open');
-          parentLink.setAttribute('aria-expanded',String(open));
+
+          const open = item.classList.toggle('submenu-open');
+
+          parentLink.setAttribute('aria-expanded', String(open));
         }
       });
     });
@@ -234,6 +292,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
         status.dataset.state = 'success';
         status.textContent = 'Pesan berhasil dikirim ke layanan email Sekurindo. Terima kasih.';
         form.reset();
+        try { sessionStorage.removeItem(CONTACT_DRAFT_KEY); } catch (_) {}
       } catch (error) {
         status.dataset.state = 'error';
         status.textContent = error.message === 'Failed to fetch' || error.name === 'TimeoutError' ? 'Koneksi bermasalah. Silakan coba lagi atau hubungi marketing@sekurindo.co.id.' : error.message;

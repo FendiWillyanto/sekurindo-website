@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#202139">
+<meta name="description" content="Hubungi PT. Sekurindo Duta Utama Perkasa untuk informasi layanan keamanan, kebersihan, sumber daya manusia, dan konsultasi perusahaan.">
 <title>Kontak Kami | PT. SEKURINDO</title>
 <link rel="stylesheet" href="../assets/css/theme-reference.css">
-<link rel="stylesheet" href="../assets/css/site-overrides.css?v=10">
+<link rel="stylesheet" href="../assets/css/site-overrides.css?v=13">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/branding/favicon-32.png">
@@ -15,6 +16,37 @@
 <link rel="stylesheet" href="/assets/css/animations.css?v=1">
 <link rel="stylesheet" href="/assets/css/glass.css?v=3">
 <link rel="stylesheet" href="/assets/css/qa-refinements.css?v=131">
+    <link rel="stylesheet" href="../assets/css/qa-refinements-fixed.css?v=147">
+<style id="contact-info-size-fix">
+.contact-person p,
+.contact-person a {
+    font-size: 19px !important;
+    line-height: 1.7 !important;
+}
+
+.contact-person p {
+    margin-bottom: 8px !important;
+}
+
+.contact-person a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.contact-person svg {
+    width: 25px !important;
+    height: 25px !important;
+    flex-shrink: 0 !important;
+}
+
+.contact-person .contact-phone svg {
+    width: 23px !important;
+    height: 23px !important;
+}
+</style>
+<link rel="stylesheet" href="../assets/css/office-contact-polish.css?v=1">
 </head>
 <body data-base="../">
 <a class="skip-link" href="#main-content">Lewati ke konten</a>
@@ -41,14 +73,20 @@
             <li><a href="bidang-keamanan.html">Keamanan</a></li>
             <li><a href="bidang-kebersihan.html">Kebersihan</a></li>
             <li><a href="sumber-daya-manusia.html">Sumber Daya Manusia</a></li>
-          </ul>
+</ul>
         </li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="kontak.html">Kontak Kami</a></li>
+        <li><a href="#contact-form" data-contact-form-trigger>Kontak Kami</a></li>
+        <li class="mobile-nav-cta-item">
+          <a class="mobile-nav-cta" href="#contact-form" data-contact-form-trigger>
+              <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              Kirim Pesan
+          </a>
+        </li>
       </ul>
     </nav>
 
-    <a class="header-cta" href="kontak.html">
+    <a class="header-cta" href="#contact-form" data-contact-form-trigger>
       <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Kirim Pesan
     </a>
   </div>
@@ -58,27 +96,56 @@
 <main id="main-content" class="reference-contact-page">
   <section class="contact-form-section"><div class="container contact-form-container">
     <h1>KONTAK KAMI</h1>
-    <div class="contact-person"><p data-cms-key="contact.person">Tubagus Yusuf. K</p><a href="tel:081511081483" data-cms-href="contact.phone">☎ <span data-cms-key="contact.phone">0815 1108 1483</span></a><a href="mailto:marketing@sekurindo.co.id" data-cms-href="contact.email"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> <span data-cms-key="contact.email">marketing@sekurindo.co.id</span></a></div>
+    <div class="contact-person"><p data-cms-key="contact.person">Tubagus Yusuf. K</p><a href="tel:+6281511081483" data-cms-href="contact.phone" class="contact-phone">
+    <svg width="17" height="17"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="M6.6 3.5 9 3l2 4.4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 15l-.5 2.4a2 2 0 0 1-2.2 1.6C10.5 18.2 5.8 13.5 5 5.7a2 2 0 0 1 1.6-2.2Z"/>
+    </svg>
+    <span data-cms-key="contact.phone">0815 1108 1483</span>
+</a><a href="mailto:marketing@sekurindo.co.id" data-cms-href="contact.email"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> <span data-cms-key="contact.email">marketing@sekurindo.co.id</span></a></div>
     <div class="contact-form-wrap">
-      <form class="sek-contact-form" id="contact-form" method="post" action="/api/contact">
+      <form class="sek-contact-form" id="contact-form" tabindex="-1" method="post" action="/api/contact">
         <div class="form-row"><label>Nama Lengkap <span>*</span><input name="name" maxlength="120" required placeholder="Nama Anda"></label><label>Email <span>*</span><input type="email" name="email" maxlength="254" required placeholder="nama@email.com"></label></div>
-        <div class="form-row"><label>Nomor Telepon<input type="tel" name="phone" maxlength="50" placeholder="Nomor yang dapat dihubungi"></label><label>Subjek<input name="subject" maxlength="150" placeholder="Keperluan Anda"></label></div>
+        <div class="form-row"><label>Nomor Telepon<input type="tel" name="phone" maxlength="50" autocomplete="tel" placeholder="Nomor yang dapat dihubungi"></label><label>Subjek<input name="subject" maxlength="150" placeholder="Keperluan Anda"></label></div>
+        <div class="form-row"><label>Kebutuhan Layanan<select name="service"><option value="">Pilih layanan (opsional)</option><option>Keamanan</option><option>Kebersihan</option><option>Sumber Daya Manusia</option><option>Teknisi / MEPS</option><option>Lainnya</option><option>Belum tahu</option></select></label><label>Kota / Lokasi Proyek<input name="city" maxlength="100" placeholder="Contoh: Jakarta Selatan"></label></div>
         <label>Pesan <span>*</span><textarea name="message" maxlength="5000" required placeholder="Tuliskan kebutuhan atau pesan Anda"></textarea></label>
         <div hidden aria-hidden="true"><label>Jangan isi <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="privacy-consent-box">
+    <label class="privacy-consent-label">
+        <input
+            type="checkbox"
+            name="privacy_consent"
+            id="privacy-consent"
+            required
+            value="yes">
+        <span>
+            Saya telah membaca dan menyetujui
+            <a href="privacy-policy.html" target="_blank" rel="noopener">
+                Kebijakan Privasi Sekurindo
+            </a>
+            terkait penggunaan dan pemrosesan data pribadi saya.
+        </span>
+    </label>
+</div>
         <button type="submit">Kirim Pesan</button>
         <p id="contact-status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
-    <a class="outline-button contact-mail-button" href="#contact-form"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Kirim Pesan ke Kami</a>
-    <p class="contact-note" id="contact-note" style="color:#fff;font-size:13px;margin-top:14px">Pesan dikirim langsung melalui formulir ini ke tim marketing Sekurindo.</p>
+    <p class="contact-note" id="contact-note" style="color:#fff;font-size:13px;margin-top:14px">Data formulir digunakan untuk menindaklanjuti permintaan Anda dan dikirimkan ke tim Marketing Sekurindo.</p>
   </div></section>
 
   <section class="offices-section section-space"><div class="container"><h2 class="section-title">KANTOR KAMI</h2>
-    <article class="office-row"><div class="office-map"><iframe src="https://www.google.com/maps?q=Kantor%20Taman%20A9%20Unit%20D%20Lt.%203%2C%20Mega%20Kuningan%20Jakarta&output=embed" loading="lazy" title="Peta Kantor Pusat Sekurindo"></iframe></div><div class="office-copy"><h3>KANTOR PUSAT</h3><p>Kantor Taman A9 Unit D Lt. 3,<br>Jl. DR. Ide Anak Agung Gde Agung Lot 8-9,<br>Kawasan Mega Kuningan, Jakarta 12950</p><a href="tel:+62215764437">☎ +62 21 5764437</a><a href="tel:+62215764438">☎ +62 21 5764438</a><a href="tel:+62215762870">☎ +62 21 5762870</a><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
-    <article class="office-row reverse"><div class="office-map"><iframe src="https://www.google.com/maps?q=Taman%20Peninsula%20Blok%20D%205%2F6%2C%20Pekayon%20Jaya%2C%20Bekasi&output=embed" loading="lazy" title="Peta Pusdiklat dan Pusat Komando Sekurindo"></iframe></div><div class="office-copy"><h3>PUSDIKLAT &amp; PUSAT KOMANDO</h3><p>Taman Peninsula Blok D 5/6<br>Pekayon Jaya Bekasi, Jawa Barat</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
-    <article class="office-row"><div class="office-map"><iframe src="https://www.google.com/maps?q=Jalan%20Jababeka%20VIII%2C%20Kawasan%20Industri%20Jababeka%20I%2C%20Cikarang&output=embed" loading="lazy" title="Peta Kantor Cabang Bekasi"></iframe></div><div class="office-copy"><h3>KANTOR CABANG BEKASI</h3><p>Jalan Jababeka VIII, Kawasan Industri Jababeka I<br>Cikarang Bekasi, Jawa Barat – 17520</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
-    <article class="office-row reverse"><div class="office-map"><iframe src="https://www.google.com/maps?q=Sentra%20Wisata%20Wedi%2C%20Bojonegoro%2C%20Jawa%20Timur&output=embed" loading="lazy" title="Peta Kantor Cabang Jawa Timur"></iframe></div><div class="office-copy"><h3>PUSDIKLAT INDONESIA TIMUR &amp; KANTOR CABANG JAWA TIMUR</h3><p>Sentra Wisata Wedi, Bojonegoro<br>Jawa Timur – 62181</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
-    <article class="office-row"><div class="office-map"><iframe src="https://www.google.com/maps?q=Pekonina%2C%20Alam%20Pauh%20Duo%2C%20Solok%20Selatan%2C%20Sumatera%20Barat&output=embed" loading="lazy" title="Peta Kantor Cabang Sumatera Barat"></iframe></div><div class="office-copy"><h3>KANTOR CABANG SUMATERA BARAT</h3><p>Jorong Pekonina Kanagarian Alam Pauh Duo,<br>Kabupaten Solok Selatan – 27774</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
+    <article class="office-row"><div class="office-map"><iframe src="https://maps.google.com/maps?q=Kantor%20Taman%20A9%20Unit%20D%20Lt.%203%2C%20Mega%20Kuningan%20Jakarta&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Peta Kantor Pusat Sekurindo" loading="eager"></iframe></div><div class="office-copy"><h3>KANTOR PUSAT</h3><p>Kantor Taman A9 Unit D Lt. 3,<br>Jl. DR. Ide Anak Agung Gde Agung Lot 8-9,<br>Kawasan Mega Kuningan, Jakarta 12950</p><a href="tel:+62215764437"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 15l-.5 2.4a2 2 0 0 1-2.2 1.6C10.5 18.2 5.8 13.5 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg> +62 21 5764437</a><a href="tel:+62215764438"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 15l-.5 2.4a2 2 0 0 1-2.2 1.6C10.5 18.2 5.8 13.5 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg> +62 21 5764438</a><a href="tel:+62215762870"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.4-2 1.6a15 15 0 0 0 6 6l1.6-2L21 15l-.5 2.4a2 2 0 0 1-2.2 1.6C10.5 18.2 5.8 13.5 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg> +62 21 5762870</a><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
+    <article class="office-row reverse"><div class="office-map"><iframe src="https://maps.google.com/maps?q=Taman%20Peninsula%20Blok%20D%205%2F6%2C%20Pekayon%20Jaya%2C%20Bekasi&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Peta Pusdiklat dan Pusat Komando Sekurindo" loading="eager"></iframe></div><div class="office-copy"><h3>PUSDIKLAT &amp; PUSAT KOMANDO</h3><p>Taman Peninsula Blok D 5/6<br>Pekayon Jaya Bekasi, Jawa Barat</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
+    <article class="office-row"><div class="office-map"><iframe src="https://maps.google.com/maps?q=Jalan%20Jababeka%20VIII%2C%20Kawasan%20Industri%20Jababeka%20I%2C%20Cikarang&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Peta Kantor Cabang Bekasi" loading="eager"></iframe></div><div class="office-copy"><h3>KANTOR CABANG BEKASI</h3><p>Jalan Jababeka VIII, Kawasan Industri Jababeka I<br>Cikarang Bekasi, Jawa Barat – 17520</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
+    <article class="office-row reverse"><div class="office-map"><iframe src="https://maps.google.com/maps?q=Sentra%20Wisata%20Wedi%2C%20Bojonegoro%2C%20Jawa%20Timur&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Peta Kantor Cabang Jawa Timur" loading="eager"></iframe></div><div class="office-copy"><h3>PUSDIKLAT INDONESIA TIMUR &amp; KANTOR CABANG JAWA TIMUR</h3><p>Sentra Wisata Wedi, Bojonegoro<br>Jawa Timur – 62181</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
+    <article class="office-row"><div class="office-map"><iframe src="https://maps.google.com/maps?q=Pekonina%2C%20Alam%20Pauh%20Duo%2C%20Solok%20Selatan%2C%20Sumatera%20Barat&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Peta Kantor Cabang Sumatera Barat" loading="eager"></iframe></div><div class="office-copy"><h3>KANTOR CABANG SUMATERA BARAT</h3><p>Jorong Pekonina Kanagarian Alam Pauh Duo,<br>Kabupaten Solok Selatan – 27774</p><a href="mailto:marketing@sekurindo.co.id"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> marketing@sekurindo.co.id</a></div></article>
   </div></section>
   <section class="reference-cta contact-cta" style="background-image:linear-gradient(90deg,rgba(20,21,36,.55),rgba(20,21,36,.45)),url('../assets/images/services/security-communication.webp')"><div class="container"><h2>BUTUH KONSULTASI<br>PROFESIONAL?<br>KAMI SIAP <span>24/7</span></h2><a class="primary-button" href="#contact-form" data-track="cta-contact">Kirim Pesan</a></div></section>
 </main>
@@ -100,7 +167,9 @@
       <a href="../pages/bidang-kebersihan.html">Bidang Kebersihan</a>
       <a href="../pages/sumber-daya-manusia.html">Sumber Daya Manusia</a>
       <a href="../pages/blog.html">Blog</a>
-    </nav>
+
+      <a href="sertifikasi.html">Sertifikasi &amp; Akreditasi</a>
+      <a href="../assets/documents/sekurindo-company-profile-2025.pdf" target="_blank" rel="noopener">Company Profile</a></nav>
 
     <div class="footer-column footer-contact-column">
       <h3><a class="footer-contact-heading" href="kontak.html">Kontak Kami</a></h3>
@@ -121,13 +190,13 @@
 
   <div class="footer-bottom">
     <div class="footer-bottom-inner">
-      <span class="footer-copyright">Copyright © <span data-current-year>2026</span> PT. SEKURINDO DUTA UTAMA PERKASA</span>
+      <span class="footer-copyright">Copyright &copy; <span data-current-year>2026</span> PT. SEKURINDO DUTA UTAMA PERKASA</span>
       <span class="footer-bottom-separator" aria-hidden="true">|</span>
     </div>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=131"></script>
+<script src="../assets/js/site.js?v=144"></script>
 <script defer src="/assets/js/animations.bundle.js?v=1"></script>
 </body>
 </html>

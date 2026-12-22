@@ -47,7 +47,7 @@ function start() {
   let lenis, tick;
   if (matchMedia("(pointer: fine)").matches && !location.hash) {
     lenis = new Lenis({ autoRaf: false, smoothWheel: true, lerp: .115,
-      prevent: node => !!node.closest(".blog-article-modal, .primary-navigation, textarea, [data-lenis-prevent]") });
+      prevent: node => !!node.closest(".primary-navigation, textarea, [data-lenis-prevent]") });
     lenis.on("scroll", ScrollTrigger.update);
     tick = t => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
