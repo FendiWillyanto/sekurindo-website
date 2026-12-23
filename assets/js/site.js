@@ -256,6 +256,9 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
         pdf.parentElement.hidden = imageOnly;
         dialog.showModal();
         document.body.classList.add('certificate-modal-open');
+
+        const closeButton = dialog.querySelector('.certificate-close');
+        closeButton?.focus({ preventScroll: true });
       }));
       dialog.querySelector('.certificate-close').addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', event => {
@@ -266,7 +269,13 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
       });
       dialog.addEventListener('close', () => {
         document.body.classList.remove('certificate-modal-open');
-        opener?.focus({preventScroll: true});
+
+        const returnTarget = opener;
+        opener = null;
+
+        if (returnTarget && returnTarget.isConnected && !returnTarget.disabled) {
+          returnTarget.focus({ preventScroll: true });
+        }
       });
     }
     const form = document.getElementById('contact-form');
