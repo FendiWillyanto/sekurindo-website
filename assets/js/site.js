@@ -8,7 +8,7 @@
     security:{heroTitle:'BIDANG KEAMANAN',heroText:'MEMBERIKAN <strong>TENAGA KERJA PROFESIONAL</strong> DI BIDANG KEAMANAN YANG MEMILIKI INTEGRITAS, KERJA KERAS, KETANGGUHAN, KEPERCAYAAN DIRI, DAN KEDISIPLINAN.'},
     cleaning:{heroTitle:'BIDANG KEBERSIHAN',heroText:'TENAGA LAYANAN KEBERSIHAN YANG <strong>KOMPETEN DAN TERLATIH, SIAP DITEMPATKAN DI MANA SAJA.</strong> BERPENGALAMAN, BERKEAHLIAN, BERKEPRIBADIAN BAIK DAN LOYAL KEPADA PROFESINYA.'},
     sdm:{heroTitle:'SUMBER DAYA MANUSIA',heroText:'KAMI MENYEDIAKAN <strong>TENAGA KERJA</strong> YANG TERLATIH, DISIPLIN, BERTANGGUNG JAWAB, DAN BERINTEGRITAS, DENGAN MENGGUNAKAN <strong>METODE PELATIHAN TERBAIK DAN TEPAT.</strong>'},
-    contact:{person:'Tubagus Yusuf. K',phone:'0815 1108 1483',email:'marketing@sekurindo.co.id'}
+    contact:{person:'Admin Sekurindo',phone:'0851 1763 1092',email:'marketing@sekurindo.co.id'}
   };
   function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
   function write(key,val){localStorage.setItem(key,JSON.stringify(val));}
